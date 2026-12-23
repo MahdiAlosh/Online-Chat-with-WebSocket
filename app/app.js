@@ -1,5 +1,33 @@
 /** @type {import("socket.io-client").Socket} */
+
 const socket = io('ws://127.0.0.1:3000')
+const statusText = document.getElementById('status')
+const dot = document.getElementById('dot')
+const sendBtn = document.getElementById('send')
+
+statusText.textContent = 'Connecting...'
+dot.style.backgroundColor = '#a9a9a9'
+sendBtn.disabled = true
+
+setTimeout(() => {
+  updateConnectionStatus()
+  socket.on('connect', updateConnectionStatus)
+  socket.on('disconnect', updateConnectionStatus)
+  socket.on('connect_error', updateConnectionStatus)
+}, 1500)
+
+function updateConnectionStatus() {
+
+  if (socket.connected) {
+    statusText.textContent = 'Connected!'
+    dot.style.backgroundColor = '#21b40b'
+    sendBtn.disabled = false
+  } else {
+    statusText.textContent = 'Disconnected!'
+    dot.style.backgroundColor = 'red'
+    sendBtn.disabled = true
+  }
+}
 
 function sendMessage(e) {
   e.preventDefault() // show message without reload the page
