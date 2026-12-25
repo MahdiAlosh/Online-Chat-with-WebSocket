@@ -40,7 +40,6 @@ function sendMessage(e) {
   }
   input.focus() // put focus back into input
 }
-
 document.querySelector('#message-form')
   .addEventListener('submit', sendMessage);
 
@@ -53,18 +52,28 @@ socket.on('receiveMessage', (data) => {
 
 function sendUsername(e) {
   e.preventDefault() // show name without reload the page
-  const username = document.querySelector('#user-input');
-  if (username.value) {
-    socket.emit('set username', username.value);
-    username.value = ''; // clear value from input field
+  
+  const input = document.querySelector('#user-input');
+  const errorMsg = document.querySelector('#error-message');
+  
+  if (input.value) {
+    socket.emit('set username', input.value, (response) => {
+      console.log('Response from server: ', response.status);
+      
+      if (response.status === 'ok') {
+        input.value = ''; // clear value from input field
+        errorMsg.textContent = ''; // clear error message
+        // alert(response.message);
+        errorMsg.textContent = response.message;
+        
+        // const userName = document.createElement('li')
+        document.querySelector('#user-name').textContent = response.user;
+      } else {
+        errorMsg.textContent = response.message;
+      }
+    });
   }
 }
-
 document.querySelector('#username-form')
   .addEventListener('submit', sendUsername);
 
-socket.on('show username', (user) => {
-  const username = document.createElement('li')
-  username.textContent = user;
-  document.querySelector('#user-name').appendChild(username);
-})

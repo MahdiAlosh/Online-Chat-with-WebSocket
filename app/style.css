@@ -27,13 +27,26 @@ button {
     padding: 10px;
 }
 
-.connection-status {
+.connection-status, #error-message {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
     margin: 20px;
     padding: 10px;
+}
+
+#user-name {
+    display: flex;
+    justify-content: left;
+    align-items: left;
+    gap: 8px;
+    margin: 20px;
+    padding: 10px;
+}
+
+#error-message:empty {
+    display: none;
 }
 
 #dot {
