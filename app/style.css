@@ -19,6 +19,9 @@ ul {
     flex-flow: column;
     justify-content: left;
     list-style-type: none;
+    gap: 8px;
+    margin: 20px;
+    padding: 10px;
 }
 
 input,
@@ -27,7 +30,7 @@ button {
     padding: 10px;
 }
 
-.connection-status, #error-message {
+.connection-status, #error-message-user, #error-message-field {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -39,13 +42,13 @@ button {
 #user-name {
     display: flex;
     justify-content: left;
-    align-items: left;
+    align-items: flex-start;
     gap: 8px;
     margin: 20px;
     padding: 10px;
 }
 
-#error-message:empty {
+#error-message-user:empty, #error-message-field:empty {
     display: none;
 }
 

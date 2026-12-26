@@ -9,14 +9,10 @@ const io = new Server(httpServer, {
 })
 
 io.on('connection', socket => {
-  console.log(`User ${socket.id} connected`)
-  
-  socket.on('sendMessage', data => {
-    io.emit('receiveMessage', `${socket.id.substring(0,5)}: ${data}`)
-  })
 
-  socket.on('set username', (username, callback) => {
-    const isValid = handleUsername(socket, username);
+  socket.on('set username', (inputname, callback) => {
+    const isValid = handleUsername(socket, inputname);
+
     if (!isValid) {
       callback({
         status: 'error',
@@ -26,7 +22,22 @@ io.on('connection', socket => {
     }
     callback({
       status: 'ok',
-      user: socket.data.username,
+      username: socket.data.username,
+    });
+  });
+  
+  socket.on('sendMessage', (data, callback) => {
+    if (!socket.data.username) {
+      callback ({
+        status: 'error',
+        message: 'Please set a username first!',
+      });
+      return;
+    }
+
+    io.emit('receiveMessage', socket.data.username, data)
+    callback({
+      status: 'ok',
     });
   });
 });
